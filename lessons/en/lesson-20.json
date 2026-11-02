@@ -69,7 +69,17 @@
       "paragraphs": [
         "Make a Plan",
         "Read Part 2 of this lesson and Practice Abiding in Christ.",
-        "Continue reading from Matthew 5:6-9",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "Continue reading from "
+            },
+            {
+              "reference": "Matthew 5:6-9"
+            }
+          ]
+        },
         "Continue sharing the gospel with your family and friends!",
         "To whom will you tell Jesus’ story?",
         "Vision Casting",

@@ -33,7 +33,26 @@
         "God desires for every church to have a pastor (shepherd).",
         "A pastor should be a man who will shepherd the church.",
         "To be a pastor you do not need to go to Bible College.",
-        "A pastor must meet the qualifications found in 1 Timothy 3:1-7 and Titus 1:5-10.",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "A pastor must meet the qualifications found in "
+            },
+            {
+              "reference": "1 Timothy 3:1-7"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "reference": "Titus 1:5-10"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
         "The qualifications are focused on a man’s character, but he should be able to teach and should not be a recent convert.",
         "Ask",
         {

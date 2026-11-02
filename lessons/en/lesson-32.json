@@ -68,7 +68,20 @@
       "paragraphs": [
         "Make a Plan",
         "Commit to worship and praise Jesus even as you suffer.",
-        "Memorize James 1:2-3, which says, “Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness.”",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "Memorize "
+            },
+            {
+              "reference": "James 1:2-3"
+            },
+            {
+              "text": ", which says, “Count it all joy, my brothers, when you meet trials of various kinds, for you know that the testing of your faith produces steadfastness.”"
+            }
+          ]
+        },
         "To whom will you tell your testimony and Jesus’ story?",
         "Vision Casting",
         "God desires that His gospel would be known among all people as a testimony. Let’s commit to share it with the world.",

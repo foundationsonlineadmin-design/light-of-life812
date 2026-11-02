@@ -63,7 +63,20 @@
       "paragraphs": [
         "Make a Plan",
         "Commit to spend time reading or listening to God’s Word every day.",
-        "Start at Matthew 5:1-5, then answer the two questions we always ask:",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "Start at "
+            },
+            {
+              "reference": "Matthew 5:1-5"
+            },
+            {
+              "text": ", then answer the two questions we always ask:"
+            }
+          ]
+        },
         "What did I learn from this Scripture?",
         "How will I obey what I have learned?",
         "Continue sharing the gospel with your family and friends!",

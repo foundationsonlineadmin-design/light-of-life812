@@ -59,7 +59,20 @@
       "title": "Sword Questions",
       "kind": "teaching",
       "paragraphs": [
-        "This is an important part of Foundations Training. To study the Bible carefully, we will ask 4 questions instead of 2. The name “Sword” comes from Hebrews 4:12.",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "This is an important part of Foundations Training. To study the Bible carefully, we will ask 4 questions instead of 2. The name “Sword” comes from "
+            },
+            {
+              "reference": "Hebrews 4:12"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
         {
           "type": "image",
           "src": "assets/lesson-images/english-lesson-what-next-sword-questions.png",

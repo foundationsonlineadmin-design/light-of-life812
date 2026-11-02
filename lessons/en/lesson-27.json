@@ -64,7 +64,20 @@
         "Make a Plan",
         "Read part 2 of this lesson. Teach everyone how to draw a healthy church map. Decide together if your group is a healthy church.",
         "Let’s be a healthy church that goes out and does what we learn together from God’s Word.",
-        "Follow the example found in Acts 2.",
+        {
+          "type": "scripture-inline-text",
+          "parts": [
+            {
+              "text": "Follow the example found in "
+            },
+            {
+              "reference": "Acts 2"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
         "Continue sharing the gospel with your family and friends! To whom will you tell your testimony and Jesus’ story?",
         "Vision Casting",
         "God’s Word tells us that if we love Him, we will obey His commands. Let our love for God lead us to obey His word!",
