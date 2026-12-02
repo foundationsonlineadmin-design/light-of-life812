@@ -1,7 +1,8 @@
 (() => {
   const params = new URLSearchParams(location.search);
   const rawDestination = params.get('to');
-  const fallback = new URL(`home.html?lang=${document.documentElement.lang === 'hi' ? 'hi' : 'en'}`, location.href);
+  const lang = ['hi','ne'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  const fallback = new URL(`home.html?lang=${lang}`, location.href);
   let destination = fallback;
   if (rawDestination) {
     try {

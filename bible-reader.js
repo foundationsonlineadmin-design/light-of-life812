@@ -1,4 +1,6 @@
 (()=>{
+const nepaliRequest=new URLSearchParams(location.search).get('lang')==='ne';
+if(nepaliRequest){const root=document.querySelector('#bible-reader');document.documentElement.lang='ne';progressStore.setLanguage('ne');document.title='पूरै बाइबल पढ्नुहोस् — जीवनको ज्योति';root.classList.add('bible-reader-page','nepali');root.innerHTML='<div class="bible-reader-heading"><h1>पूरै बाइबल पढ्नुहोस्</h1><p>नेपाली नयाँ संशोधित संस्करण (NNRV) अनलाइन पढ्नुहोस्।</p><a class="primary-btn" href="https://www.bible.com/versions/1483" target="_blank" rel="noopener noreferrer">NNRV नेपाली बाइबल खोल्नुहोस् ↗</a></div>';return}
 const API='https://bible.helloao.org/api',params=new URLSearchParams(location.search),requestedLanguage=params.get('lang'),lang=requestedLanguage==='hi'||requestedLanguage==='en'?requestedLanguage:progressStore.getLanguage(),root=document.querySelector('#bible-reader'),cache=new Map();let translations=[],books=[],translation=null,activeBook=null,activeChapter=1,requestNumber=0;
 const hi=lang==='hi';
 document.documentElement.lang=hi?'hi':'en';progressStore.setLanguage(lang);

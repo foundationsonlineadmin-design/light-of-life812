@@ -1,0 +1,12 @@
+{
+  "name": "जीवनको ज्योति — बाइबल अध्ययन शृङ्खला",
+  "short_name": "जीवनको ज्योति",
+  "description": "सँगै बाइबलका कथाहरू खोजौँ।",
+  "lang": "ne",
+  "start_url": "./home.html?lang=ne",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#4a1e0d",
+  "icons": [{"src": "assets/nepali-logo.png", "sizes": "640x640", "type": "image/png", "purpose": "any"}]
+}

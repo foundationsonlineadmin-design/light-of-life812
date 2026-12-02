@@ -5,9 +5,12 @@ let installConfirmationTimer = null;
 
 function installMessages() {
   const hindi = new URLSearchParams(location.search).get('lang') === 'hi' || document.documentElement.lang === 'hi';
+  const nepali=new URLSearchParams(location.search).get('lang')==='ne'||document.documentElement.lang==='ne';
   return hindi
     ? { installing: 'इंस्टॉल हो रहा है…', installed: 'इंस्टॉल हो गया · होम स्क्रीन पर देखें', unconfirmed: 'होम स्क्रीन पर ऐप देखें', download: 'ऐप डाउनलोड करें' }
-    : { installing: 'Installing…', installed: 'Installed · find it on your home screen', unconfirmed: 'Check your home screen for the app', download: 'Download App' };
+    : nepali
+      ? { installing:'एप राखिँदैछ…',installed:'एप राखियो · गृहपृष्ठमा हेर्नुहोस्',unconfirmed:'गृहपृष्ठमा एप हेर्नुहोस्',download:'एप राख्नुहोस्' }
+      : { installing: 'Installing…', installed: 'Installed · find it on your home screen', unconfirmed: 'Check your home screen for the app', download: 'Download App' };
 }
 
 function setInstallButtonState(state) {
@@ -60,7 +63,7 @@ function installPlatform() {
 function openInstallGuidance() {
   const guide = document.querySelector('#install-instructions');
   if (!guide) {
-    const lang = new URLSearchParams(location.search).get('lang') === 'hi' ? 'hi' : 'en';
+    const requested=new URLSearchParams(location.search).get('lang'),lang=requested==='hi'||requested==='ne'?requested:'en';
     location.href = `home.html?lang=${lang}#install-instructions`;
     return;
   }

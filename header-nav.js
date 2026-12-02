@@ -1,10 +1,11 @@
 (() => {
-  const isHindi = document.documentElement.lang === 'hi';
-  const language = new URLSearchParams(location.search).get('lang') || (() => { try { return localStorage.getItem('lol-discovery-language-v1'); } catch { return ''; } })() || (isHindi ? 'hi' : 'en');
-  const footerHindi = language === 'hi';
+  const isHindi = document.documentElement.lang === 'hi',isNepali=document.documentElement.lang==='ne';
+  const language = new URLSearchParams(location.search).get('lang') || (() => { try { return localStorage.getItem('lol-discovery-language-v1'); } catch { return ''; } })() || (isHindi ? 'hi' : isNepali?'ne':'en');
+  const footerHindi = language === 'hi',footerNepali=language==='ne';
+  const label=(hindi,nepali,english)=>footerHindi?hindi:footerNepali?nepali:english;
   const footerNav = document.createElement('nav');
   footerNav.className = 'bottom-nav app-footer-nav';
-  footerNav.setAttribute('aria-label', footerHindi ? 'मुख्य नेविगेशन' : 'Main navigation');
+  footerNav.setAttribute('aria-label', label('मुख्य नेविगेशन','मुख्य नेभिगेसन','Main navigation'));
   const appShell = document.querySelector('.app-shell') || document.body;
   const siteFooter = appShell.querySelector('.site-footer');
   appShell.insertBefore(footerNav, siteFooter || null);
@@ -13,8 +14,8 @@
   if (homeLink) {
     homeLink.classList.add('footer-home-link');
     homeLink.href = `home.html?lang=${language}`;
-    homeLink.setAttribute('aria-label', footerHindi ? 'मुखपृष्ठ' : 'Home');
-    homeLink.innerHTML = `<span class="brand-mark" aria-hidden="true">✦</span><span class="footer-nav-label">${footerHindi ? 'होम' : 'Home'}</span>`;
+    homeLink.setAttribute('aria-label', label('मुखपृष्ठ','गृहपृष्ठ','Home'));
+    homeLink.innerHTML = `<span class="brand-mark" aria-hidden="true">✦</span><span class="footer-nav-label">${label('होम','गृहपृष्ठ','Home')}</span>`;
     footerNav.append(homeLink);
     homeLink.closest('.header-home-nav')?.remove();
   }
@@ -31,8 +32,8 @@
       const progressLink = document.createElement('a');
       progressLink.className = 'icon-btn tracking-shortcut';
       progressLink.href = `index.html?lang=${language}#progress`;
-      progressLink.setAttribute('aria-label', footerHindi ? 'समूह की प्रगति' : 'Group progress');
-      progressLink.title = footerHindi ? 'समूह की प्रगति' : 'Group progress';
+      progressLink.setAttribute('aria-label', label('समूह की प्रगति','समूहको प्रगति','Group progress'));
+      progressLink.title = label('समूह की प्रगति','समूहको प्रगति','Group progress');
       const progressIcon = document.createElement('img');
       progressIcon.src = 'assets/group-button.png';
       progressIcon.alt = '';
@@ -44,49 +45,51 @@
   const backControl = document.querySelector('.back-shortcut') || document.createElement('button');
   backControl.type = 'button';
   backControl.classList.add('back-shortcut', 'footer-back-button');
-  backControl.setAttribute('aria-label', footerHindi ? 'वापस जाएँ' : 'Go back');
-  backControl.title = footerHindi ? 'वापस जाएँ' : 'Go back';
-  backControl.innerHTML = `<span aria-hidden="true">←</span><span class="footer-nav-label">${footerHindi ? 'वापस' : 'Back'}</span>`;
+  backControl.setAttribute('aria-label', label('वापस जाएँ','पछाडि जानुहोस्','Go back'));
+  backControl.title = label('वापस जाएँ','पछाडि जानुहोस्','Go back');
+  backControl.innerHTML = `<span aria-hidden="true">←</span><span class="footer-nav-label">${label('वापस','पछाडि','Back')}</span>`;
   footerNav.insertBefore(backControl, homeLink || footerNav.firstChild);
 
   const lessonsFallback = document.createElement('a');
   lessonsFallback.className = 'footer-lessons-button';
   lessonsFallback.href = `language.html?lang=${language}`;
-  lessonsFallback.setAttribute('aria-label', footerHindi ? 'पाठ खोलें' : 'Open lessons');
-  lessonsFallback.innerHTML = `<span aria-hidden="true">☷</span><span class="footer-nav-label">${footerHindi ? 'पाठ' : 'Lessons'}</span>`;
+  lessonsFallback.setAttribute('aria-label', label('पाठ खोलें','पाठ खोल्नुहोस्','Open lessons'));
+  lessonsFallback.innerHTML = `<span aria-hidden="true">☷</span><span class="footer-nav-label">${label('पाठ','पाठ','Lessons')}</span>`;
   footerNav.append(lessonsFallback);
   const qrButton = document.querySelector('.qr-code-shortcut');
   {
-    const labels = language === 'hi'
-      ? [['jesus-story', ''], ['lesson-20-part-2', '20.2'], ['lesson-23-part-2', '23.2'], ['lesson-27-part-2', '27.2'], ['church-essentials', '']]
-      : [['jesus-story', ''], ['lesson-20-part-2', '20.2'], ['lesson-23-part-2', '23.2'], ['lesson-27-part-2', '27.2'], ['church-essentials', '']];
     const lessons = window.catalog?.[language]?.lessons || [];
+    const labels = language === 'ne'
+      ? [['jesus-story', ''], ['lesson-20-part-2', '20.2'], ['lesson-23-part-2', '23.2'], ['lesson-27-part-2', '27.2'], ['church-essentials', '']]
+      : language === 'hi'
+        ? [['jesus-story', ''], ['lesson-20-part-2', '20.2'], ['lesson-23-part-2', '23.2'], ['lesson-27-part-2', '27.2'], ['church-essentials', '']]
+        : [['jesus-story', ''], ['lesson-20-part-2', '20.2'], ['lesson-23-part-2', '23.2'], ['lesson-27-part-2', '27.2'], ['church-essentials', '']];
     const shortcut = document.createElement('div');
     shortcut.className = 'lesson-shortcut';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'icon-btn lesson-shortcut-toggle';
-    button.innerHTML = `<img src="assets/book-button.png" alt="" aria-hidden="true"><span class="footer-nav-label">${footerHindi ? 'बाइबल' : 'Bible'}</span>`;
-    button.setAttribute('aria-label', language === 'hi' ? 'बाइबल मेनू खोलें' : 'Open Bible menu');
+    button.innerHTML = `<img src="assets/book-button.png" alt="" aria-hidden="true"><span class="footer-nav-label">${label('बाइबल','बाइबल','Bible')}</span>`;
+    button.setAttribute('aria-label', label('बाइबल मेनू खोलें','बाइबल मेनु खोल्नुहोस्','Open Bible menu'));
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-haspopup', 'dialog');
     const menu = document.createElement('aside');
     menu.className = 'lesson-drawer book-drawer';
     menu.id = 'book-menu-drawer';
-    menu.setAttribute('aria-label', language === 'hi' ? 'बाइबल मेनू' : 'Bible menu');
+    menu.setAttribute('aria-label', label('बाइबल मेनू','बाइबल मेनु','Bible menu'));
     const drawerHeading = document.createElement('div');
     drawerHeading.className = 'drawer-head';
     const drawerTitle = document.createElement('strong');
-    drawerTitle.textContent = language === 'hi' ? 'बाइबल' : 'Bible';
+    drawerTitle.textContent = label('बाइबल','बाइबल','Bible');
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.textContent = '×';
-    closeButton.setAttribute('aria-label', language === 'hi' ? 'बाइबल मेनू बंद करें' : 'Close Bible menu');
+    closeButton.setAttribute('aria-label', label('बाइबल मेनू बंद करें','बाइबल मेनु बन्द गर्नुहोस्','Close Bible menu'));
     drawerHeading.append(drawerTitle, closeButton);
     const menuLinks = document.createElement('nav');
-    menuLinks.setAttribute('aria-label', language === 'hi' ? 'पुस्तक विकल्प' : 'Book options');
+    menuLinks.setAttribute('aria-label', label('पुस्तक विकल्प','पुस्तकका विकल्प','Book options'));
     const bibleLink = document.createElement('a');
-    bibleLink.href = `bible.html?lang=${language}`;
+    bibleLink.href = language==='ne'?'https://www.bible.com/versions/1483':`bible.html?lang=${language}`;
     bibleLink.classList.add('has-lesson-thumb');
     const bibleIcon = document.createElement('img');
     bibleIcon.className = 'lesson-thumb';
@@ -94,7 +97,7 @@
     bibleIcon.alt = '';
     bibleIcon.setAttribute('aria-hidden', 'true');
     const bibleLabel = document.createElement('span');
-    bibleLabel.textContent = language === 'hi' ? 'पूरी बाइबल पढ़ें' : 'Read the whole Bible';
+    bibleLabel.textContent = label('पूरी बाइबल पढ़ें','पूरै बाइबल पढ्नुहोस्','Read the whole Bible');
     bibleLink.append(bibleIcon, bibleLabel);
     menuLinks.append(bibleLink);
     for (const [id, number] of labels) {
@@ -137,13 +140,13 @@
     const youVersionLabel = document.createElement('span');
     if (isIOS) {
       youVersionLink.href = 'https://apps.apple.com/app/bible/id282935706';
-      youVersionLabel.textContent = language === 'hi' ? 'YouVersion बाइबल ऐप डाउनलोड करें' : 'Get the YouVersion Bible App';
+      youVersionLabel.textContent = label('YouVersion बाइबल ऐप डाउनलोड करें','YouVersion बाइबल एप डाउनलोड गर्नुहोस्','Get the YouVersion Bible App');
     } else if (isAndroid) {
       youVersionLink.href = 'https://play.google.com/store/apps/details?id=com.sirma.mobile.bible.android';
-      youVersionLabel.textContent = language === 'hi' ? 'YouVersion बाइबल ऐप डाउनलोड करें' : 'Get the YouVersion Bible App';
+      youVersionLabel.textContent = label('YouVersion बाइबल ऐप डाउनलोड करें','YouVersion बाइबल एप डाउनलोड गर्नुहोस्','Get the YouVersion Bible App');
     } else {
       youVersionLink.href = 'https://www.bible.com/';
-      youVersionLabel.textContent = language === 'hi' ? 'YouVersion बाइबल ऑनलाइन खोलें' : 'Open YouVersion Bible online';
+      youVersionLabel.textContent = label('YouVersion बाइबल ऑनलाइन खोलें','YouVersion बाइबल अनलाइन खोल्नुहोस्','Open YouVersion Bible online');
     }
     youVersionLink.append(youVersionIcon, youVersionLabel);
     if (isIOS || isAndroid) menuLinks.append(youVersionLink);
@@ -175,20 +178,20 @@
     const dialog = document.createElement('dialog');
     dialog.id = 'qr-code-dialog';
     dialog.className = 'qr-code-dialog';
-    dialog.setAttribute('aria-label', isHindi ? 'वेबसाइट का क्यूआर कोड' : 'Website QR code');
+    dialog.setAttribute('aria-label', label('वेबसाइट का क्यूआर कोड','वेबसाइटको QR कोड','Website QR code'));
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'qr-code-close';
     close.textContent = '×';
-    close.setAttribute('aria-label', isHindi ? 'क्यूआर कोड बंद करें' : 'Close QR code');
+    close.setAttribute('aria-label', label('क्यूआर कोड बंद करें','QR कोड बन्द गर्नुहोस्','Close QR code'));
     const image = document.createElement('img');
     image.src = 'assets/lightoflife812-qr.png';
-    image.alt = isHindi ? 'लाइट ऑफ लाइफ वेबसाइट खोलने के लिए क्यूआर कोड' : 'QR code linking to the Light of Life website';
+    image.alt = label('लाइट ऑफ लाइफ वेबसाइट खोलने के लिए क्यूआर कोड','जीवनको ज्योति वेबसाइट खोल्ने QR कोड','QR code linking to the Light of Life website');
     dialog.append(close, image);
     document.body.append(dialog);
     const closeDialog = () => { if (dialog.open) dialog.close(); };
-    qrButton.setAttribute('aria-label', isHindi ? 'वेबसाइट का क्यूआर कोड दिखाएँ' : 'Show website QR code');
-    qrButton.title = isHindi ? 'वेबसाइट का क्यूआर कोड' : 'Website QR code';
+    qrButton.setAttribute('aria-label', label('वेबसाइट का क्यूआर कोड दिखाएँ','वेबसाइटको QR कोड देखाउनुहोस्','Show website QR code'));
+    qrButton.title = label('वेबसाइट का क्यूआर कोड','वेबसाइटको QR कोड','Website QR code');
     qrButton.addEventListener('click', () => { dialog.showModal(); qrButton.setAttribute('aria-expanded', 'true'); });
     close.addEventListener('click', closeDialog);
     dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(); });
@@ -209,10 +212,10 @@
     languageShortcut.href = `${languagePicker.pathname}${languagePicker.search}${languagePicker.hash}`;
   }
   if (!back) return;
-  back.setAttribute('aria-label', isHindi ? 'वापस जाएँ' : 'Go back');
-  back.title = isHindi ? 'वापस जाएँ' : 'Go back';
-  document.querySelector('.language-shortcut')?.setAttribute('aria-label', isHindi ? 'भाषा चुनें' : 'Choose language');
-  document.querySelector('.tracking-shortcut')?.setAttribute('aria-label', isHindi ? 'समूह की प्रगति' : 'Group progress');
+  back.setAttribute('aria-label', label('वापस जाएँ','पछाडि जानुहोस्','Go back'));
+  back.title = label('वापस जाएँ','पछाडि जानुहोस्','Go back');
+  document.querySelector('.language-shortcut')?.setAttribute('aria-label', label('भाषा चुनें','भाषा छान्नुहोस्','Choose language'));
+  document.querySelector('.tracking-shortcut')?.setAttribute('aria-label', label('समूह की प्रगति','समूहको प्रगति','Group progress'));
   back.addEventListener('click', () => {
     if (history.length > 1) {
       history.back();

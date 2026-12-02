@@ -1,6 +1,6 @@
 const root = document.querySelector('#home-page');
 const requestedLanguage = new URLSearchParams(location.search).get('lang');
-const lang = requestedLanguage === 'hi' || requestedLanguage === 'en' ? requestedLanguage : progressStore.getLanguage();
+const lang = requestedLanguage === 'hi' || requestedLanguage === 'ne' || requestedLanguage === 'en' ? requestedLanguage : progressStore.getLanguage();
 const data = catalog[lang];
 progressStore.setLanguage(lang);
 const copy = lang === 'hi' ? {
@@ -22,6 +22,14 @@ const copy = lang === 'hi' ? {
   logoAlt: 'जीवन की ज्योति का लोगो',
   brand: 'जीवन की ज्योति',
   documentTitle: 'जीवन की ज्योति — बाइबल खोज श्रृंखला'
+} : lang === 'ne' ? {
+  title:'जीवनको ज्योति',lessons:'पाठ सुरु गर्नुहोस्',installTitle:'जीवनको ज्योति एप राख्नुहोस्',installDescription:'एप राख्ने तरिका हेर्न आफ्नो उपकरण छान्नुहोस्।',installButton:'एप राख्नुहोस्',
+  android:'Android फोन वा ट्याब्लेट',androidSteps:'Chrome मा माथिको <b>एप राख्नुहोस्</b> बटन थिच्नुहोस्। बटन नदेखिए Chrome को मेनु खोलेर <b>Install app</b> वा <b>Add to Home screen</b> छान्नुहोस्।',
+  windows:'Windows कम्प्युटर',windowsSteps:'Microsoft Edge वा Chrome को मेनुमा रहेको एप राख्ने विकल्प छान्नुहोस्।',
+  mac:'Mac',macSteps:'Safari मा <b>File → Add to Dock</b> छान्नुहोस्। Chrome वा Edge मा ठेगाना पट्टीको install आइकन छान्नुहोस्।',
+  apple:'iPhone वा iPad',appleSteps:'Safari मा <b>Share</b> बटन थिच्नुहोस्, <b>Add to Home Screen</b> छान्नुहोस्, अनि <b>Add</b> थिच्नुहोस्।',
+  other:'अन्य उपकरण वा ब्राउजर',otherSteps:'ब्राउजरको मेनु खोलेर <b>Install app</b> वा <b>Add to Home screen</b> छान्नुहोस्।',
+  logoAlt:'जीवनको ज्योति लोगो',brand:'जीवनको ज्योति',documentTitle:'जीवनको ज्योति — बाइबल अध्ययन शृङ्खला'
 } : {
   title: 'Light of Life',
   lessons: 'Start lessons',
@@ -46,27 +54,28 @@ document.documentElement.lang = lang;
 document.title = copy.documentTitle;
 document.querySelector('.topbar .brand').href = `home.html?lang=${lang}`;
 document.querySelector('.topbar .brand').setAttribute('aria-label', copy.brand);
-document.querySelector('.language-shortcut').setAttribute('aria-label', lang === 'hi' ? 'भाषा चुनें' : 'Choose language');
-document.querySelector('.tracking-shortcut')?.setAttribute('aria-label', lang === 'hi' ? 'समूह की प्रगति' : 'Group progress');
-document.querySelector('#share-btn')?.setAttribute('aria-label', lang === 'hi' ? 'पेज साझा करें' : 'Share this page');
-root.innerHTML = `<section class="language-home-hero ${lang === 'hi' ? 'hindi' : ''}">
+document.querySelector('.language-shortcut').setAttribute('aria-label', lang === 'hi' ? 'भाषा चुनें' : lang==='ne'?'भाषा छान्नुहोस्':'Choose language');
+document.querySelector('.tracking-shortcut')?.setAttribute('aria-label', lang === 'hi' ? 'समूह की प्रगति' : lang==='ne'?'समूहको प्रगति':'Group progress');
+document.querySelector('#share-btn')?.setAttribute('aria-label', lang === 'hi' ? 'पेज साझा करें' : lang==='ne'?'पृष्ठ साझा गर्नुहोस्':'Share this page');
+root.innerHTML = `<section class="language-home-hero ${lang === 'hi' ? 'hindi' : lang==='ne'?'nepali':''}">
   <div class="language-home-copy"><h1>${copy.title}</h1>
   ${copy.intro ? `<p>${copy.intro}</p>` : ''}
   <a class="primary-btn lessons-entry" href="language.html?lang=${lang}">${copy.lessons}<span aria-hidden="true">→</span></a></div>
-  <span class="language-home-logo-frame ${lang === 'hi' ? 'hindi-logo' : 'english-logo'}"><img class="language-home-logo" src="${data.logo}" alt="${copy.logoAlt}"></span>
+  <span class="language-home-logo-frame ${lang === 'hi' ? 'hindi-logo' : lang === 'ne' ? 'nepali-logo' : 'english-logo'}"><img class="language-home-logo" src="${data.logo}" alt="${copy.logoAlt}"></span>
 </section>
-<section class="install-guide ${lang === 'hi' ? 'hindi' : ''}" id="install-instructions">
+<section class="install-guide ${lang === 'hi' ? 'hindi' : lang==='ne'?'nepali':''}" id="install-instructions">
   <div><h2>${copy.installTitle}</h2><p>${copy.installDescription}</p><button class="primary-btn" id="install-guide-btn">${copy.installButton} <span aria-hidden="true">↓</span></button></div>
   <div class="install-steps"><details data-install-platform="android"><summary>${copy.android}</summary><p>${copy.androidSteps}</p></details><details data-install-platform="windows"><summary>${copy.windows}</summary><p>${copy.windowsSteps}</p></details><details data-install-platform="mac"><summary>${copy.mac}</summary><p>${copy.macSteps}</p></details><details data-install-platform="ios"><summary>${copy.apple}</summary><p>${copy.appleSteps}</p></details><details data-install-platform="other"><summary>${copy.other}</summary><p>${copy.otherSteps}</p></details></div>
 </section>`;
-if (lang === 'hi') {
+if (lang === 'hi' || lang==='ne') {
+  const ne=lang==='ne';
   const sizeToggle = document.querySelector('#text-size-toggle');
-  sizeToggle.setAttribute('aria-label', 'पाठ का आकार');
-  document.querySelector('#text-size-panel').setAttribute('aria-label', 'पाठ का आकार नियंत्रित करें');
-  document.querySelector('.text-size-panel-title').textContent = 'पाठ का आकार';
-  document.querySelector('#text-size-decrease').setAttribute('aria-label', 'पाठ छोटा करें');
-  document.querySelector('#text-size-increase').setAttribute('aria-label', 'पाठ बड़ा करें');
-  document.querySelector('#text-size-reset').textContent = 'रीसेट';
+  sizeToggle.setAttribute('aria-label', ne?'पाठको आकार':'पाठ का आकार');
+  document.querySelector('#text-size-panel').setAttribute('aria-label', ne?'पाठको आकार नियन्त्रण':'पाठ का आकार नियंत्रित करें');
+  document.querySelector('.text-size-panel-title').textContent = ne?'पाठको आकार':'पाठ का आकार';
+  document.querySelector('#text-size-decrease').setAttribute('aria-label', ne?'पाठ सानो बनाउनुहोस्':'पाठ छोटा करें');
+  document.querySelector('#text-size-increase').setAttribute('aria-label', ne?'पाठ ठूलो बनाउनुहोस्':'पाठ बड़ा करें');
+  document.querySelector('#text-size-reset').textContent = ne?'फेरि मिलाउनुहोस्':'रीसेट';
 }
 document.querySelector('#install-guide-btn').addEventListener('click', () => window.startInstallFlow?.());
 if (location.hash === '#install-instructions') window.openInstallGuidance?.();

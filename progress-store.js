@@ -2,15 +2,15 @@
   const key = 'lol-discovery-progress-v2';
   const legacyKey = 'lol-discovery-progress-v1';
   const languageKey = 'lol-discovery-language-v1';
-  const defaultGroupName = () => getLanguage() === 'hi' ? 'मेरा समूह' : 'My group';
+  const defaultGroupName = () => getLanguage() === 'hi' ? 'मेरा समूह' : getLanguage() === 'ne' ? 'मेरो समूह' : 'My group';
   const newId = () => `group-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
   function getLanguage() {
-    try { return localStorage.getItem(languageKey) === 'hi' ? 'hi' : 'en'; }
+    try { const lang=localStorage.getItem(languageKey); return lang==='hi'||lang==='ne'?lang:'en'; }
     catch { return 'en'; }
   }
   function setLanguage(lang) {
-    try { localStorage.setItem(languageKey, lang === 'hi' ? 'hi' : 'en'); } catch {}
+    try { localStorage.setItem(languageKey, lang === 'hi' || lang === 'ne' ? lang : 'en'); } catch {}
   }
   function load() {
     try {

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#4a1e0d">
   <meta name="description" content="Explore the Bible together, one discovery at a time.">
-  <script>(()=>{let lang=new URLSearchParams(location.search).get('lang');if(lang!=='hi'&&lang!=='en'){try{lang=localStorage.getItem('lol-discovery-language-v1')}catch{}}lang=lang==='hi'?'hi':'en';const manifest=document.createElement('link');manifest.rel='manifest';manifest.href=`manifest-${lang}.webmanifest`;document.head.append(manifest)})();</script>
+  <script>(()=>{let lang=new URLSearchParams(location.search).get('lang');if(lang!=='hi'&&lang!=='ne'&&lang!=='en'){try{lang=localStorage.getItem('lol-discovery-language-v1')}catch{}}lang=(lang==='hi'||lang==='ne')?lang:'en';const manifest=document.createElement('link');manifest.rel='manifest';manifest.href=`manifest-${lang}.webmanifest`;document.head.append(manifest)})();</script>
   <link rel="icon" href="assets/english-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>(()=>{const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!standalone||location.hash)return;try{const lang=localStorage.getItem("lol-discovery-language-v1");if(lang==="hi"||lang==="en")location.replace(`home.html?lang=${lang}`)}catch{}})();</script>
+  <script>(()=>{const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!standalone||location.hash)return;try{const lang=localStorage.getItem("lol-discovery-language-v1");if(lang==="hi"||lang==="ne"||lang==="en")location.replace(`home.html?lang=${lang}`)}catch{}})();</script>
   <title>Choose a language — Light of Life</title>
 </head>
 <body>
@@ -31,7 +31,7 @@
     <main id="app" tabindex="-1"></main><button class="install-float-btn" id="install-float-btn" type="button" hidden>↓ <span>Download App</span></button>
     <footer class="site-footer"><span>✦ <b>LIGHT OF LIFE</b></span></footer>
   </div>
-  <script src="catalog.js"></script>
+  <script src="catalog.js"></script><script src="catalog-ne.js"></script>
   <script src="progress-store.js"></script>
   <script src="install.js"></script>
   <script src="app.js"></script><script src="brand-language.js"></script>
