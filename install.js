@@ -118,7 +118,17 @@ window.addEventListener('appinstalled', () => {
   setInstallButtonState('installed');
 });
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
+if (localPreview && 'serviceWorker' in navigator) {
+  // Avoid stale service-worker caches while editing a local preview. Remove an
+  // existing localhost worker once, then reload so the page uses workspace files.
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    if (!registrations.length) return;
+    Promise.all(registrations.map(registration => registration.unregister()))
+      .then(() => location.reload())
+      .catch(() => {});
+  }).catch(() => {});
+} else if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   let registration = null;
   let updateCheckInFlight = false;
 

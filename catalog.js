@@ -130,7 +130,7 @@ window.catalog = {
         "id": "lesson-16",
         "number": "16",
         "title": "The Holy Spirit and The Church",
-        "ref": "Acts 1:1–11; Acts 2:1–24, 2:33, 2:36–47",
+        "ref": "Acts 1:1–11; Acts 2:1–8, 2:12–24, 2:33, 2:36–47",
         "duration": "20 min"
       },
       {

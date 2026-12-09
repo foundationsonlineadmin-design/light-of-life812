@@ -10,13 +10,18 @@
       "title": "Healthy Church Maps",
       "kind": "teaching",
       "paragraphs": [
-        "This is a Healthy Church Map. Use the questions on the next page to decide if your group is a healthy church. If you agree that your group is a church, fill in the circle on this map. Then tick every symbol that applies to your group. Some symbols appear both inside and outside the circle. Baptism is one example: if someone in your local church can baptize, tick the symbol inside the circle; if only an outsider can baptize, tick the symbol outside the circle. Under the circle, write the location and the leader's name. Above the circle, write the number of people. How can your church become healthier?"
+        "This is a Healthy Church Map. Use the questions on the next page to decide if your group is a healthy church. If you agree that your group is a church, fill in the circle on this map. Then tick every symbol that applies to your group. Some symbols appear both inside and outside the circle. Baptism is one example: if someone in your local church can baptize, tick the symbol inside the circle; if only an outsider can baptize, tick the symbol outside the circle. Under the circle, write the location and the leader's name. Above the circle, write the number of people. How can your church become healthier?",
+        "Healthy churches should follow the steps of a Three-Thirds meeting which are written here and in the Church Essentials lesson."
       ]
     }
   ],
   "image": "assets/lesson-images/healthy-church-maps.png",
   "imageAlt": "Healthy Church Maps diagram",
   "images": [
+    {
+      "src": "assets/lesson-images/english-three-thirds.png",
+      "alt": "Three Thirds meeting steps"
+    },
     {
       "src": "assets/lesson-images/healthy-church-maps.png",
       "alt": "Healthy Church Maps diagram"

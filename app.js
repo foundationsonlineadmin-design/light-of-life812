@@ -45,9 +45,8 @@ function progressPage() {
   const nextLesson = trackableLessons.find(item => !group.completed[`${lang}:${item.id}`]);
   const hi = lang === 'hi', ne=lang==='ne';
   const labels = ne ? {
-    journey:'तपाईंको यात्रा',title:'प्रगति',description:'तपाईंले पूरा गरेका पाठहरू यस उपकरणमा सुरक्षित छन्।',select:'समूह छान्नुहोस्',create:'समूह बनाउनुहोस्',delete:'यो समूह हटाउनुहोस्',deleteButton:'समूह हटाउनुहोस्',deleteDefault:'पूर्वनिर्धारित समूह हटाउन मिल्दैन।',confirmDelete:'समूह “{name}” र यसको प्रगति हटाउने? यो फिर्ता गर्न सकिँदैन।',name:'समूहको नाम',createButton:'समूह बनाउनुहोस्',keep:'अर्को पाठ',tracking:'समूह',allDone:'यस समूहले सबै पाठ पूरा गरिसकेको छ।',complete:'पूरा भयो',empty:'तपाईंको पहिलो खोज पर्खिरहेको छ।',chooseLanguage:'सुरु गर्न भाषा छान्नुहोस्'
+    title:'प्रगति',description:'तपाईंले पूरा गरेका पाठहरू यस उपकरणमा सुरक्षित छन्।',select:'समूह छान्नुहोस्',create:'समूह बनाउनुहोस्',delete:'यो समूह हटाउनुहोस्',deleteButton:'समूह हटाउनुहोस्',deleteDefault:'पूर्वनिर्धारित समूह हटाउन मिल्दैन।',confirmDelete:'समूह “{name}” र यसको प्रगति हटाउने? यो फिर्ता गर्न सकिँदैन।',name:'समूहको नाम',createButton:'समूह बनाउनुहोस्',keep:'अर्को पाठ',tracking:'समूह',allDone:'यस समूहले सबै पाठ पूरा गरिसकेको छ।',complete:'पूरा भयो'
   } : {
-    journey: hi ? 'आपकी यात्रा' : 'Your journey',
     title: hi ? 'प्रगति' : 'Progress',
     description: hi ? 'आपकी पूरी की गई पाठ-यात्रा इस डिवाइस पर सेव है।' : 'Your completed lessons are saved on this device.',
     select: hi ? 'समूह चुनें' : 'Choose group',
@@ -62,15 +61,13 @@ function progressPage() {
     tracking: hi ? 'समूह' : 'Group',
     allDone: hi ? 'इस समूह ने सभी पाठ पूरे कर लिए हैं।' : 'This group has completed every lesson.',
     complete: hi ? 'पूरा हुआ' : 'Completed',
-    empty: hi ? 'आपकी पहली खोज प्रतीक्षा कर रही है।' : 'Your first discovery is waiting.',
-    chooseLanguage: hi ? 'भाषा चुनें' : 'Choose a language to begin'
   };
-  app.innerHTML = `<div class="page-head"><div><span class="eyebrow">${labels.journey}</span><h1 class="${langClass(lang)}">${labels.title}</h1><p class="${langClass(lang)}">${labels.description}</p></div></div>
+  app.innerHTML = `<div class="page-head"><div><h1 class="${langClass(lang)}">${labels.title}</h1><p class="${langClass(lang)}">${labels.description}</p></div></div>
     <section class="group-manager ${langClass(lang)}"><label for="progress-group-select">${labels.select}</label><select id="progress-group-select" aria-label="${labels.select}">${state.groups.map(item => `<option value="${esc(item.id)}" ${item.id === group.id ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select>
       <details class="group-create"><summary>${labels.create}</summary><form id="create-group-form"><label for="new-group-name">${labels.name}</label><input id="new-group-name" name="name" maxlength="60" required autocomplete="off"><button class="primary-btn" type="submit">${labels.createButton}</button></form></details>
       <details class="group-delete"><summary>${labels.delete}</summary><div class="group-delete-content"><p>${group.id === 'group-default' ? labels.deleteDefault : esc(group.name)}</p><button id="delete-group-btn" class="danger-btn" type="button" ${group.id === 'group-default' || state.groups.length <= 1 ? 'disabled' : ''}>${labels.deleteButton}</button></div></details></section>
     <section class="progress-summary ${langClass(lang)}"><div><h2>${labels.keep}</h2><p>${labels.tracking}: ${esc(group.name)}</p>${nextLesson ? `<a class="next-lesson-link" href="lesson.html?lang=${lang}&id=${encodeURIComponent(nextLesson.id)}">${esc(nextLesson.title)} →</a>` : `<p class="next-lesson-complete">${labels.allDone}</p>`}</div><div class="progress-count">${completed.length}<span style="font-size:19px;color:#f5e6d1"> / ${data.lessons.length}</span></div></section>
-    ${completed.length ? `<div class="lesson-list">${completed.map(([key]) => { const id = key.split(':')[1], lesson = data.lessons.find(item => item.id === id); return lesson ? `<a class="lesson-row is-done" href="lesson.html?lang=${lang}&id=${encodeURIComponent(id)}"><span class="lesson-number">${lesson.number === 'Intro' ? '✦' : String(lesson.number).padStart(2, '0')}</span><span><h3 class="${langClass(lang)}">${esc(lesson.title)}</h3><p>${esc(lesson.ref)}</p></span><span class="lesson-completion" role="img" aria-label="${labels.complete}" title="${labels.complete}">✓</span></a>` : ''; }).join('')}</div>` : `<div class="empty-note ${langClass(lang)}">${labels.empty}<br><a class="text-link" href="index.html#language">${labels.chooseLanguage} →</a></div>`}`;
+    ${completed.length ? `<div class="lesson-list">${completed.map(([key]) => { const id = key.split(':')[1], lesson = data.lessons.find(item => item.id === id); return lesson ? `<a class="lesson-row is-done" href="lesson.html?lang=${lang}&id=${encodeURIComponent(id)}"><span class="lesson-number">${lesson.number === 'Intro' ? '✦' : String(lesson.number).padStart(2, '0')}</span><span><h3 class="${langClass(lang)}">${esc(lesson.title)}</h3><p>${esc(lesson.ref)}</p></span><span class="lesson-completion" role="img" aria-label="${labels.complete}" title="${labels.complete}">✓</span></a>` : ''; }).join('')}</div>` : ''}`;
 
   document.querySelector('#progress-group-select').addEventListener('change', event => {
     progressStore.setActiveGroup(event.target.value);
