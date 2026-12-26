@@ -89,7 +89,7 @@
     const menuLinks = document.createElement('nav');
     menuLinks.setAttribute('aria-label', label('पुस्तक विकल्प','पुस्तकका विकल्प','Book options'));
     const bibleLink = document.createElement('a');
-    bibleLink.href = language==='ne'?'https://www.bible.com/versions/1483':`bible.html?lang=${language}`;
+    bibleLink.href = `bible.html?lang=${language}`;
     bibleLink.classList.add('has-lesson-thumb');
     const bibleIcon = document.createElement('img');
     bibleIcon.className = 'lesson-thumb';
