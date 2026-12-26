@@ -39,6 +39,7 @@
     {id:"lesson-33", number:"33", title:"पास्टरहरू (गोठालाहरू)", ref:"तीतस १:५; १ तिमोथी ३:१–७; प्रकाश ७:९–१०", duration:"२० मिनेट"},
     {id:"lesson-34", number:"34", title:"सेवकहरू र सहकर्मीहरू", ref:"मर्कूस १०:४२–४५; रोमी १६:१–१६, १६:२१–२३", duration:"२० मिनेट"},
     {id:"lesson-35", number:"35", title:"प्रकाशको दर्शन", ref:"प्रकाश ७:९–१७; प्रकाश २१:१–८; प्रकाश २२:१–७, २२:१२–१३; मत्ती २८:१९–२०", duration:"२० मिनेट"},
+    {id:"four-fields-plan", number:"Intro", title:"चार खेतको योजना", ref:"चार खेतको सेवकाइ रणनीति", duration:""},
     {id:"what-next", number:"Next", title:"त्यसपछि के गर्ने?", ref:"अर्को चरण", duration:""},
   ];
   window.catalog.ne = {
