@@ -15,15 +15,15 @@
       ]
     }
   ],
-  "image": "assets/lesson-images/healthy-church-maps.png",
+  "image": "assets/lesson-images/healthy-church-maps-gapp.png",
   "imageAlt": "स्वस्थ कलीसिया के मानचित्र का चित्र",
   "images": [
     {
-      "src": "assets/lesson-images/hindi-three-thirds.jpeg",
+      "src": "assets/lesson-images/hindi-three-thirds-updated.png",
       "alt": "तीन तिहाई बैठक के चरण"
     },
     {
-      "src": "assets/lesson-images/healthy-church-maps.png",
+      "src": "assets/lesson-images/healthy-church-maps-gapp.png",
       "alt": "स्वस्थ कलीसिया के मानचित्र का चित्र"
     },
     {

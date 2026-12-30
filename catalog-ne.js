@@ -41,6 +41,7 @@
     {id:"lesson-35", number:"35", title:"प्रकाशको दर्शन", ref:"प्रकाश ७:९–१७; प्रकाश २१:१–८; प्रकाश २२:१–७, २२:१२–१३; मत्ती २८:१९–२०", duration:"२० मिनेट"},
     {id:"four-fields-plan", number:"Intro", title:"चार खेतको योजना", ref:"चार खेतको सेवकाइ रणनीति", duration:""},
     {id:"what-next", number:"Next", title:"त्यसपछि के गर्ने?", ref:"अर्को चरण", duration:""},
+    {id:"church-essentials", number:"Intro", eyebrow:"थप सामग्री", title:"मण्डलीका आधारभूत कुराहरू", ref:"पहिलो मण्डली · मण्डलीको जीवन र अभ्यास", duration:""},
   ];
   window.catalog.ne = {
     name: 'Nepali', native: 'नेपाली', logo: 'assets/nepali-logo.png', tagline: '',

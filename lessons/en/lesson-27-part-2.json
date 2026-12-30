@@ -15,7 +15,7 @@
       ]
     }
   ],
-  "image": "assets/lesson-images/healthy-church-maps.png",
+  "image": "assets/lesson-images/healthy-church-maps-gapp.png",
   "imageAlt": "Healthy Church Maps diagram",
   "images": [
     {
@@ -23,7 +23,7 @@
       "alt": "Three Thirds meeting steps"
     },
     {
-      "src": "assets/lesson-images/healthy-church-maps.png",
+      "src": "assets/lesson-images/healthy-church-maps-gapp.png",
       "alt": "Healthy Church Maps diagram"
     },
     {

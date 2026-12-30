@@ -15,6 +15,11 @@
       "paragraphs": [
         {
           "type": "image",
+          "src": "assets/lesson-images/hindi-three-thirds-updated.png",
+          "alt": "तीन तिहाई बैठक के चरण"
+        },
+        {
+          "type": "image",
           "src": "assets/lesson-images/hindi-church-essentials-page-1.png",
           "alt": "कलीसिया की आवश्यक बातें: पहली कलीसिया का परिचय और कलीसिया के तीन चरण"
         },

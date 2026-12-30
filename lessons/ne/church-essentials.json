@@ -1,0 +1,44 @@
+{
+  "id": "church-essentials",
+  "number": "Intro",
+  "eyebrow": "थप सामग्री",
+  "title": "मण्डलीका आधारभूत कुराहरू",
+  "ref": "पहिलो मण्डली · मण्डलीको जीवन र अभ्यास",
+  "duration": "",
+  "hidePicture": true,
+  "hideVideo": true,
+  "sections": [
+    {
+      "title": "",
+      "kind": "teaching",
+      "showTitle": false,
+      "paragraphs": [
+        {
+          "type": "image",
+          "src": "assets/lesson-images/hindi-three-thirds-updated.png",
+          "alt": "तीन तिहाइ बैठकका चरणहरूको चित्र"
+        },
+        {
+          "type": "image",
+          "src": "assets/lesson-images/hindi-church-essentials-page-1.png",
+          "alt": "मण्डलीका आधारभूत कुराहरू: पहिलो मण्डलीको परिचय र तीन तिहाइका चरणहरू"
+        },
+        {
+          "type": "image",
+          "src": "assets/lesson-images/hindi-church-essentials-page-2.png",
+          "alt": "मण्डलीका आधारभूत कुराहरू: बप्तिस्मा र प्रभुभोज"
+        },
+        {
+          "type": "image",
+          "src": "assets/lesson-images/hindi-church-essentials-page-3.png",
+          "alt": "मण्डलीका आधारभूत कुराहरू: मण्डलीको पहिचान र अगुवाहरू"
+        },
+        {
+          "type": "image",
+          "src": "assets/lesson-images/hindi-church-essentials-page-4.png",
+          "alt": "मण्डलीका आधारभूत कुराहरू: अनुशासन, प्रेम, आराधना, प्रार्थना, दान र चेला बनाउने काम"
+        }
+      ]
+    }
+  ]
+}

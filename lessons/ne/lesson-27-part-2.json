@@ -17,16 +17,16 @@
       ]
     }
   ],
-  "image": "assets/lesson-images/healthy-church-maps.png",
+  "image": "assets/lesson-images/healthy-church-maps-gapp.png",
   "imageAlt": "स्वस्थ मण्डलीको नक्सा",
   "images": [
     {
-      "src": "assets/lesson-images/hindi-three-thirds.jpeg",
-      "alt": "तीन तिहाइ बैठकका चरणहरूको हिन्दी चित्र"
+      "src": "assets/lesson-images/hindi-three-thirds-updated.png",
+      "alt": "तीन तिहाइ बैठकका चरणहरूको चित्र"
     },
     {
-      "src": "assets/lesson-images/healthy-church-maps.png",
-      "alt": "स्वस्थ कलीसिया के मानचित्र का चित्र"
+      "src": "assets/lesson-images/healthy-church-maps-gapp.png",
+      "alt": "स्वस्थ मण्डलीको नक्सा"
     },
     {
       "src": "assets/lesson-images/hindi-healthy-church-tracking.png",
@@ -34,7 +34,7 @@
     },
     {
       "src": "assets/lesson-images/healthy-church-generations.png",
-      "alt": "कलीसिया की पीढ़ियों का मानचित्र"
+      "alt": "मण्डलीका पुस्ताहरूको नक्सा"
     }
   ],
   "hideVideo": true
