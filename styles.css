@@ -183,3 +183,4 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 .scripture-dialog.nepali{font-family:var(--hindi-font)}.scripture-dialog .scripture-nepali-label{font-family:var(--hindi-font);text-transform:none;letter-spacing:normal}
 .more-lessons-button{width:100%;text-align:left;color:var(--brown);font-weight:700;cursor:pointer;font-family:inherit}.more-lessons-button:hover{background:#f4e8d5}.more-lessons-button h3{margin:0;color:var(--brown)}.more-lessons-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#f5ead7;color:#a76b20;font-size:25px;font-weight:500}
 .church-essentials-image{border:2px solid #fff;box-sizing:border-box}
+.church-essentials-image:nth-of-type(n+2){border-width:10px}
